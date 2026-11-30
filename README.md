@@ -15,3 +15,5 @@ Built with the free [AstroWind](https://github.com/arthelokyo/astrowind) templat
 - Colors: `src/components/CustomStyles.astro`
 
 Every change pushed to the `main` branch is published automatically by Netlify.
+
+Contact form messages are handled by Netlify Forms (form name: `contact`).
