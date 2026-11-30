@@ -1,0 +1,74 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Partners from '~/components/widgets/Partners.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'About us',
+  description:
+    'Empowering Islanders has worked since 2012 to promote the welfare of the people of Buvuma District, Uganda.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero tagline="About us" image={{ src: '~/assets/images/photos/farm-training-group.jpg', alt: 'The Empowering Islanders community at a farm training day' }}>
+    <Fragment slot="title">Working for the people of <span class="text-accent">Buvuma</span> since 2012</Fragment>
+    <Fragment slot="subtitle">
+      Empowering Islanders is a nonprofit organization based in Buvuma District, Uganda. Our purpose is to promote the
+      welfare of the people of Buvuma through practical projects in health, water, farming, education and jobs.
+    </Fragment>
+  </Hero>
+
+  <Content
+    tagline="Where we work"
+    title="The islands of Buvuma District"
+    items={[
+      { title: 'Island communities', description: 'Buvuma is made up of islands on Lake Victoria in Uganda.' },
+      { title: 'Hard to reach', description: 'Many communities are far from clinics, clean water and job opportunities.' },
+      { title: 'Rooted locally', description: 'Our projects are run in and with the communities they serve.' },
+    ]}
+    image={{ src: '~/assets/images/photos/lubya-aerial.jpg', alt: 'An island community in Buvuma District' }}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[rgb(245_234_220)]"></div></Fragment>
+  </Content>
+
+
+  <Content
+    isReversed
+    tagline="Leadership"
+    title="Wasswa Silver, Director"
+    image={{ src: '~/assets/images/photos/director-wasswa-silver.jpg', alt: 'Wasswa Silver, Director of Empowering Islanders, on the shore of Lake Victoria' }}
+  >
+    <Fragment slot="content">
+      Wasswa Silver is the Director of Empowering Islanders and leads our work on the ground in Buvuma District.
+    </Fragment>
+  </Content>
+
+  <Partners
+    tagline="Partners"
+    title="Who we work with"
+    partners={[
+      {
+        name: 'United Green Living',
+        href: 'https://www.unitedgreenliving.com/',
+        logo: '/partners/united-green-living.png',
+        description:
+          'Our partner from France under a memorandum of understanding to build a sustainable primary and secondary school on Lubya Island.',
+      },
+      {
+        name: 'FamilySearch',
+        href: 'https://www.familysearch.org/en/search/genealogies/collection/9',
+        logo: '/partners/familysearch.svg',
+        description:
+          'We work as a contractor in its Oral Genealogy program, recording the history and genealogy of local families for free.',
+      },
+    ]}
+  />
+
+  <CallToAction actions={[{ variant: 'primary', text: 'Contact us', href: '/contact#form', icon: 'tabler:mail' }]}>
+    <Fragment slot="title">Let's work together</Fragment>
+    <Fragment slot="subtitle">Reach out to give, partner with us or plan a visit.</Fragment>
+  </CallToAction>
+</Layout>

@@ -1,0 +1,44 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import ContactUs from '~/components/widgets/Contact.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: 'Contact',
+  description: 'Contact Empowering Islanders to give, partner or visit our programs in Buvuma District, Uganda.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText tagline="Contact" title="Get in touch" subtitle="Whether you want to give, partner or visit, we'd love to hear from you." />
+
+  <ContactUs
+    id="form"
+    title="Send us a message"
+    inputs={[
+      { type: 'text', name: 'name', label: 'Name' },
+      { type: 'email', name: 'email', label: 'Email' },
+      { type: 'text', name: 'interest', label: 'I am interested in (donating, partnering, visiting, other)' },
+    ]}
+    textarea={{ label: 'Message' }}
+    disclaimer={{ label: 'I agree that Empowering Islanders may use these details to reply to my message.' }}
+  />
+
+  <Features2
+    columns={3}
+    items={[
+      {
+        title: 'Email',
+        description: '<a class="underline hover:text-primary" href="mailto:empoweringislanderslimited@gmail.com">empoweringislanderslimited@gmail.com</a>',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Phone',
+        description: '<a class="underline hover:text-primary" href="tel:+256704391939">+256 704 391939</a>',
+        icon: 'tabler:phone',
+      },
+      { title: 'Where we work', description: 'Buvuma District, Lake Victoria, Uganda', icon: 'tabler:map-pin' },
+    ]}
+  />
+</Layout>

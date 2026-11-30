@@ -1,0 +1,59 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+// A grid of self-hosted videos. Only the poster image loads with the page;
+// the video itself downloads when the visitor presses play.
+
+interface VideoItem {
+  src: string;
+  poster: string;
+  title: string;
+  caption?: string;
+  vertical?: boolean;
+}
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  videos: VideoItem[];
+  columns?: 2 | 3;
+  bg?: string;
+  classes?: { container?: string };
+}
+
+const { id, title, subtitle, tagline, videos = [], columns = 2, classes = {} } = Astro.props;
+const bg = await Astro.slots.render('bg');
+const cols = columns === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2';
+---
+
+<WidgetWrapper id={id} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+  <ul class:list={['grid grid-cols-1 gap-6 md:gap-8 list-none', cols]}>
+    {
+      videos.map((v) => (
+        <li>
+          <figure class="h-full flex flex-col">
+            <div class="overflow-hidden rounded-lg bg-black shadow-md aspect-video">
+              <video
+                class:list={['w-full h-full', v.vertical ? 'object-contain' : 'object-cover']}
+                src={v.src}
+                poster={v.poster}
+                controls
+                preload="none"
+                playsinline
+                title={v.title}
+              />
+            </div>
+            <figcaption class="mt-3">
+              <span class="block font-semibold text-heading">{v.title}</span>
+              {v.caption && <span class="block text-sm text-muted mt-1">{v.caption}</span>}
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</WidgetWrapper>

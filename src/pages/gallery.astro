@@ -1,0 +1,116 @@
+---
+import type { ImageMetadata } from 'astro';
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Gallery from '~/components/widgets/Gallery.astro';
+import VideoGrid from '~/components/widgets/VideoGrid.astro';
+
+const metadata = {
+  title: 'Gallery',
+  description: 'Photos and videos of Empowering Islanders projects in Buvuma District, Uganda.',
+};
+
+// Every image in src/assets/images/gallery/<category>/ shows up here
+// automatically. To add a photo, drop it into the right folder.
+const files = import.meta.glob<{ default: ImageMetadata }>('~/assets/images/gallery/*/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+});
+const byCategory: Record<string, ImageMetadata[]> = {};
+for (const [path, mod] of Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) {
+  const cat = path.split('/').at(-2) as string;
+  (byCategory[cat] ||= []).push(mod.default);
+}
+
+const v = (name: string, title: string, vertical = false) => ({
+  src: `/videos/${name}.mp4`,
+  poster: `/videos/${name}.jpg`,
+  title,
+  vertical,
+});
+
+const categories = [
+  {
+    id: 'outreach',
+    title: 'Community outreach & back-to-school support',
+    videos: [
+      v('bts-5', 'Back-to-school outreach'),
+      v('bts-2', 'Back-to-school outreach with village children'),
+      v('back-to-school', 'Back-to-school support after COVID-19'),
+      v('bts-1', 'Handing out school supplies'),
+      v('bts-3', 'Meeting families in the village'),
+    ],
+  },
+  {
+    id: 'farming',
+    title: 'Farming: coffee, cocoa & passion fruit',
+    videos: [
+      v('prime-minister-visit', 'The Prime Minister of Buganda Kingdom visits our coffee project'),
+      v('coffee-news', 'Our coffee farm on the local news'),
+      v('irrigation-project', 'The irrigation project'),
+      v('passion-fruit', 'Our passion fruit garden', true),
+    ],
+  },
+  {
+    id: 'water',
+    title: 'Water & solar irrigation',
+    videos: [
+      v('solar-pump-spigot', 'Clean water from a solar-powered pump', true),
+      v('irrigated-water', 'Irrigating crops on the farm', true),
+    ],
+  },
+  { id: 'lubya-school', title: 'Lubya Island school', videos: [] },
+  { id: 'trainings', title: 'Trainings & workshops', videos: [] },
+  { id: 'family-history', title: 'Family history & our genealogy teams', videos: [] },
+  { id: 'office', title: 'Data entry office', videos: [] },
+  { id: 'leadership', title: 'Leadership', videos: [] },
+];
+const tint = 'absolute inset-0 bg-[rgb(245_234_220)]';
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Gallery"
+    title="Our work in pictures"
+    subtitle="Photos and videos from across our programs in Buvuma. Click any photo to see it larger."
+  />
+
+  <nav aria-label="Gallery categories" class="mx-auto max-w-6xl px-4 -mt-6 mb-4">
+    <ul class="flex flex-wrap justify-center gap-2 list-none p-0">
+      {
+        categories.map((c) => (
+          <li>
+            <a
+              href={`#${c.id}`}
+              class="inline-flex items-center gap-1.5 rounded-full border border-[rgb(229_208_182)] bg-white px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary"
+            >
+              {c.title.split(':')[0].split(' & ')[0]}
+              <span class="text-muted">({(byCategory[c.id]?.length ?? 0) + c.videos.length})</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  {
+    categories.map((c, i) => (
+      <>
+        {c.videos.length > 0 && (
+          <VideoGrid id={c.id} tagline={`${c.videos.length} videos`} title={c.title} columns={3} videos={c.videos}>
+            {i % 2 === 1 && <div slot="bg" class={tint} />}
+          </VideoGrid>
+        )}
+        <Gallery
+          id={c.videos.length ? undefined : c.id}
+          title={c.videos.length ? undefined : c.title}
+          tagline={`${byCategory[c.id]?.length ?? 0} photos`}
+          columns={4}
+          images={(byCategory[c.id] ?? []).map((src) => ({ src, alt: c.title }))}
+          classes={{ container: c.videos.length ? '!pt-0' : '' }}
+        >
+          {i % 2 === 1 && <div slot="bg" class={tint} />}
+        </Gallery>
+      </>
+    ))
+  }
+</Layout>

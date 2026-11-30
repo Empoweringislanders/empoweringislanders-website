@@ -1,0 +1,280 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Gallery from '~/components/widgets/Gallery.astro';
+import VideoGrid from '~/components/widgets/VideoGrid.astro';
+import Partners from '~/components/widgets/Partners.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE, I18N } from 'astrowind:config';
+import favIconSvg from '~/assets/favicons/favicon.svg';
+
+const metadata = {
+  title: 'Empowering Islanders — Improving lives in Buvuma, Uganda',
+  ignoreTitleTemplate: true,
+};
+
+const organizationId = `${SITE?.site}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: SITE?.name,
+    url: SITE?.site,
+    inLanguage: I18N?.language,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NGO',
+    '@id': organizationId,
+    name: SITE?.name,
+    url: SITE?.site,
+    foundingDate: '2012',
+    areaServed: 'Buvuma District, Uganda',
+    logo: new URL(favIconSvg.src, SITE?.site).toString(),
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+
+  <Hero
+    tagline="Buvuma District, Uganda · Since 2012"
+    actions={[
+      { variant: 'primary', text: 'Support our work', href: '/contact#form', icon: 'tabler:heart-handshake' },
+      { text: 'See what we do', href: '#work' },
+    ]}
+    image={{ src: '~/assets/images/photos/hero-lubya.jpg', alt: 'Students and teachers of Lubya Primary School on Lubya Island, Buvuma', aspect: 'auto' }}
+  >
+    <Fragment slot="title">
+      Healthier, stronger <span class="text-accent">island communities</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      Empowering Islanders works alongside the people of Buvuma, a district of islands on Lake Victoria, through
+      health outreach, clean water, modern farming, job skills and family history preservation.
+    </Fragment>
+  </Hero>
+
+  <Stats
+    stats={[
+      { title: 'Serving Buvuma since', amount: '2012' },
+      { title: 'Local staff at our data entry office', amount: '23' },
+      { title: 'Community water wells', amount: '2' },
+      { title: 'Solar-powered irrigated farms', amount: '5' },
+      { title: 'Planned school campus on Lubya Island', amount: '1' },
+    ]}
+  />
+
+  <Features
+    id="work"
+    tagline="Our work"
+    title="Practical projects, run with the community"
+    subtitle="Many island communities in Buvuma are far from clinics, clean water and good jobs. Our programs meet those needs directly."
+    columns={3}
+    items={[
+      {
+        title: 'Health outreach',
+        description:
+          'Community sensitization on malaria and HIV prevention, with free HIV testing and free access to contraception.',
+        icon: 'tabler:heart-plus',
+        callToAction: { text: 'Learn more', href: '/programs#health' },
+      },
+      {
+        title: 'Clean water & irrigation',
+        description:
+          'Two community water wells, including one in Bukwaya Village, and five solar-powered irrigated farms that keep crops growing through dry months.',
+        icon: 'tabler:droplet',
+        callToAction: { text: 'Learn more', href: '/programs#water' },
+      },
+      {
+        title: 'Farming education',
+        description:
+          'Coffee, cocoa and passion fruit farms that double as learning centers, presented as a model of sustainability at a United Nations workshop.',
+        icon: 'tabler:plant-2',
+        callToAction: { text: 'Learn more', href: '/programs#farms' },
+      },
+      {
+        title: 'Job skills & employment',
+        description:
+          'Technical training in computer science and data entry. Our data entry office employs 23 people from the community.',
+        icon: 'tabler:device-laptop',
+        callToAction: { text: 'Learn more', href: '/programs#skills' },
+      },
+      {
+        title: 'Family history preservation',
+        description:
+          'As a contractor for FamilySearch International, we record the oral history, traditions and genealogy of local families, free of charge.',
+        icon: 'tabler:books',
+        callToAction: { text: 'Learn more', href: '/programs#family-history' },
+      },
+      {
+        title: 'A school for Lubya Island',
+        description:
+          'With United Green Living of France, we are planning an eco-friendly, fully sustainable primary and secondary school.',
+        icon: 'tabler:school',
+        callToAction: { text: 'Learn more', href: '/lubya-school' },
+      },
+    ]}
+  />
+
+  <Content
+    isReversed
+    tagline="Farms that teach"
+    title="Modern farming, learned in local soil"
+    items={[
+      {
+        title: 'Come and see',
+        description: 'Farmers, government officials and community members visit a working farm.',
+      },
+      {
+        title: 'Learn by doing',
+        description: 'Hands-on sessions in irrigation, planting and crop care, using techniques proven on our own land.',
+      },
+      {
+        title: 'Grow at home',
+        description: 'Families take what they learn back to their own farms for better harvests and income.',
+      },
+    ]}
+    image={{ src: '~/assets/images/photos/farm-training-demo.jpg', alt: 'A farming technical training among young cocoa trees' }}
+  >
+    <Fragment slot="content">
+      Empowering Islanders grows coffee, cocoa and passion fruit across several farms. Each one doubles as an education
+      center, where anyone interested can see state-of-the-art techniques working in Buvuma's own conditions.
+    </Fragment>
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[rgb(245_234_220)]"></div>
+    </Fragment>
+  </Content>
+
+
+  <VideoGrid
+    id="videos"
+    tagline="Watch"
+    title="See our work in action"
+    videos={[
+      {
+        src: '/videos/prime-minister-visit.mp4',
+        poster: '/videos/prime-minister-visit.jpg',
+        title: 'The Prime Minister of Buganda Kingdom visits our coffee project',
+      },
+      {
+        src: '/videos/coffee-news.mp4',
+        poster: '/videos/coffee-news.jpg',
+        title: 'Our coffee farm on the local news',
+      },
+      {
+        src: '/videos/back-to-school.mp4',
+        poster: '/videos/back-to-school.jpg',
+        title: 'Back-to-school support outreach after COVID-19',
+      },
+      {
+        src: '/videos/passion-fruit.mp4',
+        poster: '/videos/passion-fruit.jpg',
+        title: 'Our passion fruit garden',
+        vertical: true,
+      },
+    ]}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[rgb(245_234_220)]"></div></Fragment>
+  </VideoGrid>
+
+  <Content
+    tagline="Coming project"
+    title="A sustainable school for Lubya Island"
+    items={[
+      { title: 'Primary and secondary', description: 'Children can keep learning without leaving their island.' },
+      { title: 'Eco-friendly and fully sustainable', description: 'Designed and built to care for the island it serves.' },
+      { title: 'International partnership', description: 'An MOU signed with United Green Living, an organization from France.' },
+    ]}
+    image={{ src: '~/assets/images/photos/lubya-students-orange.jpg', alt: 'Students on Lubya Island' }}
+    callToAction={{ text: 'About the school project', href: '/lubya-school', icon: 'tabler:arrow-right' }}
+  >
+    <Fragment slot="content">
+      Together with United Green Living, we are working to build a state-of-the-art primary and secondary school on
+      Lubya Island in Buvuma District.
+    </Fragment>
+  </Content>
+
+  <Steps
+    title="How you can help"
+    items={[
+      {
+        title: 'Give',
+        description: 'Fund health outreach, farm training and the Lubya Island school.',
+        icon: 'tabler:heart',
+      },
+      {
+        title: 'Partner with us',
+        description:
+          'Organizations, schools and businesses can partner on projects, as United Green Living has for the Lubya school.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'Visit or volunteer',
+        description: 'See our farms and programs in person, or share your skills in health, farming, teaching or technology.',
+        icon: 'tabler:map-pin',
+      },
+      { title: 'Get in touch', icon: 'tabler:mail' },
+    ]}
+    image={{ src: '~/assets/images/photos/back-to-school.jpg', alt: 'A back-to-school support outreach in Buvuma' }}
+  />
+
+
+  <Partners
+    tagline="Partners"
+    title="Working together"
+    compact
+    partners={[
+      {
+        name: 'United Green Living',
+        href: 'https://www.unitedgreenliving.com/',
+        logo: '/partners/united-green-living.png',
+        description:
+          'Our partner from France under a memorandum of understanding to build a sustainable primary and secondary school on Lubya Island.',
+      },
+      {
+        name: 'FamilySearch',
+        href: 'https://www.familysearch.org/en/search/genealogies/collection/9',
+        logo: '/partners/familysearch.svg',
+        description:
+          'We work as a contractor in its Oral Genealogy program, recording the history and genealogy of local families for free.',
+      },
+    ]}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[rgb(245_234_220)]"></div></Fragment>
+  </Partners>
+
+  <Gallery
+    tagline="Gallery"
+    title="Moments from Buvuma"
+    subtitle='See every photo and video on our <a class="underline hover:text-primary" href="/gallery">Gallery page</a>.'
+    columns={4}
+    images={[
+      { src: '~/assets/images/photos/cocoa-harvest.jpg', alt: 'Cocoa ready for harvest', caption: 'Cocoa harvest' },
+      { src: '~/assets/images/photos/coffee-drying.jpg', alt: 'Coffee beans drying in the sun', caption: 'Drying our coffee' },
+      { src: '~/assets/images/photos/hiv-testing.jpg', alt: 'Free HIV testing in the community', caption: 'Free HIV testing' },
+      { src: '~/assets/images/photos/solar-panels.jpg', alt: 'Solar panels powering a water pump', caption: 'Solar-powered water' },
+      { src: '~/assets/images/photos/office-2.jpg', alt: 'Staff at the data entry office', caption: 'Our data entry office' },
+      { src: '~/assets/images/photos/skills-training-1.jpg', alt: 'A technical skills training session', caption: 'Technical skills training' },
+      { src: '~/assets/images/photos/lubya-assembly.jpg', alt: 'Students at Lubya Primary School', caption: 'Lubya Island students' },
+      { src: '~/assets/images/photos/farm-training-visitors.jpg', alt: 'Visitors at a farm training', caption: 'Farm training day' },
+    ]}
+  />
+
+  <CallToAction
+    actions={[{ variant: 'primary', text: 'Contact us', href: '/contact#form', icon: 'tabler:mail' }]}
+  >
+    <Fragment slot="title">Help us build a brighter future for Buvuma</Fragment>
+    <Fragment slot="subtitle">
+      Whether you want to give, partner or visit, we would love to hear from you.
+    </Fragment>
+  </CallToAction>
+</Layout>

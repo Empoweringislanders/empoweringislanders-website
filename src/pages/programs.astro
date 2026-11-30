@@ -1,0 +1,243 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Content from '~/components/widgets/Content.astro';
+import Gallery from '~/components/widgets/Gallery.astro';
+import VideoGrid from '~/components/widgets/VideoGrid.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Our work',
+  description:
+    'Community outreach, clean water and solar irrigation, coffee, cocoa and passion fruit farming, job skills, trainings and family history preservation in Buvuma District, Uganda.',
+};
+const tint = 'absolute inset-0 bg-[rgb(245_234_220)]';
+const P = '~/assets/images/photos/';
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Our work"
+    title="Practical programs for the welfare of Buvuma"
+    subtitle="Since 2012, Empowering Islanders has run projects with the island communities of Buvuma District on Lake Victoria."
+  />
+
+  <!-- Health & outreach -->
+  <Content
+    id="health"
+    tagline="Health & outreach"
+    title="Community outreach"
+    items={[
+      { title: 'Malaria prevention', description: 'Community sensitization on how to prevent malaria at home and in the village.' },
+      { title: 'HIV awareness and free testing', description: 'Education on HIV prevention, with free testing so people know their status.' },
+      { title: 'Free contraception', description: 'Free access to contraception for families who want it.' },
+      { title: 'Back-to-school support', description: 'After COVID-19, we ran outreaches to help children get back into school.' },
+    ]}
+    image={{ src: `${P}hiv-testing.jpg`, alt: 'Free HIV testing in a Buvuma community' }}
+  >
+    <Fragment slot="content">
+      Island communities are often far from clinics. We bring health education and services directly to them.
+    </Fragment>
+  </Content>
+
+  <Gallery
+    columns={3}
+    images={[
+      { src: `${P}malaria-sensitization.jpg`, alt: 'Malaria sensitization session', caption: 'Malaria sensitization' },
+      { src: `${P}bts-orange-shirts.jpg`, alt: 'Children with new exercise books', caption: 'Back-to-school: new books and supplies' },
+      { src: `${P}bts-supplies.jpg`, alt: 'School supplies packed for distribution', caption: 'Supplies ready for families' },
+      { src: `${P}bts-girls.jpg`, alt: 'Girls at the back-to-school outreach', caption: 'Back-to-school outreach' },
+      { src: `${P}bts-gathering.jpg`, alt: 'Community gathering under a tent', caption: 'Community gathering' },
+      { src: `${P}bts-children.jpg`, alt: 'Children gathered in a village', caption: 'Reaching children in their villages' },
+    ]}
+    classes={{ container: '!pt-0' }}
+  />
+
+  <VideoGrid
+    columns={2}
+    videos={[
+      { src: '/videos/bts-5.mp4', poster: '/videos/bts-5.jpg', title: 'Back-to-school outreach' },
+      { src: '/videos/bts-2.mp4', poster: '/videos/bts-2.jpg', title: 'Back-to-school outreach with village children' },
+    ]}
+    classes={{ container: '!pt-0' }}
+  />
+
+  <!-- Water -->
+  <Content
+    id="water"
+    isReversed
+    tagline="Water"
+    title="Clean water and solar-powered irrigation"
+    items={[
+      { title: 'Two community wells', description: 'Two water wells, including one in Bukwaya Village, giving communities a reliable source of clean water.' },
+      { title: 'Five solar-powered irrigated farms', description: 'Irrigation powered by solar energy, so crops can keep growing through dry months.' },
+    ]}
+    image={{ src: `${P}solar-panels.jpg`, alt: 'Solar panels powering a water pump' }}
+  >
+    <Fragment slot="content">Clean water protects health, and water for crops protects harvests and income.</Fragment>
+    <Fragment slot="bg"><div class={tint}></div></Fragment>
+  </Content>
+
+  <VideoGrid
+    columns={2}
+    videos={[
+      {
+        src: '/videos/solar-pump-spigot.mp4',
+        poster: '/videos/solar-pump-spigot.jpg',
+        title: 'Clean water from a solar-powered pump',
+        vertical: true,
+      },
+      { src: '/videos/irrigated-water.mp4', poster: '/videos/irrigated-water.jpg', title: 'Irrigating crops on the farm', vertical: true },
+    ]}
+  >
+    <Fragment slot="bg"><div class={tint}></div></Fragment>
+  </VideoGrid>
+
+  <Gallery
+    columns={4}
+    images={[
+      { src: `${P}water-well-pump.jpg`, alt: 'A community water point', caption: 'Community water point' },
+      { src: `${P}irrigation-tank.jpg`, alt: 'An irrigation water tank', caption: 'Irrigation water tank' },
+      { src: `${P}solar-array.jpg`, alt: 'A solar array in the field', caption: 'Solar array' },
+      { src: `${P}water-pump.jpg`, alt: 'A water pump installation', caption: 'Pump installation' },
+    ]}
+    classes={{ container: '!pt-0' }}
+  >
+    <Fragment slot="bg"><div class={tint}></div></Fragment>
+  </Gallery>
+
+  <!-- Farming -->
+  <Content
+    id="farms"
+    tagline="Agriculture"
+    title="Coffee, cocoa and passion fruit farms that teach"
+    items={[
+      { title: 'Coffee, cocoa and passion fruit', description: 'Our farms grow cash crops that families across Buvuma can grow too.' },
+      { title: 'Open to everyone', description: 'Local farmers, government officials and anyone interested are welcome to learn.' },
+      { title: 'State-of-the-art techniques', description: 'Modern methods shown working in local soil and conditions.' },
+      { title: 'Recognized beyond Buvuma', description: 'Our coffee project has been visited by the Prime Minister of Buganda Kingdom and featured on local news.' },
+    ]}
+    image={{ src: `${P}farm-training-center.jpg`, alt: 'The Empowering Islanders farming training center' }}
+  >
+    <Fragment slot="content">Empowering Islanders runs several farms in the area, each one also a place to learn.</Fragment>
+  </Content>
+
+  <VideoGrid
+    columns={2}
+    videos={[
+      {
+        src: '/videos/prime-minister-visit.mp4',
+        poster: '/videos/prime-minister-visit.jpg',
+        title: 'The Prime Minister of Buganda Kingdom visits our coffee project',
+      },
+      { src: '/videos/coffee-news.mp4', poster: '/videos/coffee-news.jpg', title: 'Our coffee farm on the local news' },
+      { src: '/videos/irrigation-project.mp4', poster: '/videos/irrigation-project.jpg', title: 'The irrigation project' },
+      { src: '/videos/passion-fruit.mp4', poster: '/videos/passion-fruit.jpg', title: 'Our passion fruit garden', vertical: true },
+    ]}
+  />
+
+  <Gallery
+    columns={4}
+    images={[
+      { src: `${P}cocoa-pods.jpg`, alt: 'Cocoa pods on the tree', caption: 'Cocoa' },
+      { src: `${P}coffee-plant.jpg`, alt: 'A coffee plant with cherries', caption: 'Coffee' },
+      { src: `${P}coffee-drying.jpg`, alt: 'Coffee beans drying', caption: 'Drying coffee' },
+      { src: `${P}passion-fruit-harvest.jpg`, alt: 'Sacks of harvested passion fruit', caption: 'Passion fruit harvest' },
+      { src: `${P}farm-training-cocoa.jpg`, alt: 'Farmers learning among cocoa trees', caption: 'Farming technical training' },
+      { src: `${P}farm-training-visitors.jpg`, alt: 'Visitors at a farm training', caption: 'Learning in the field' },
+      { src: `${P}farm-training-session.jpg`, alt: 'A training session outdoors', caption: 'Training session' },
+      { src: `${P}farm-training-group-2.jpg`, alt: 'Farmers gathered at the training center', caption: 'Training day group' },
+    ]}
+    classes={{ container: '!pt-0' }}
+  />
+
+  <!-- Skills & jobs -->
+  <Content
+    id="skills"
+    isReversed
+    tagline="Jobs"
+    title="Job skills and employment"
+    items={[
+      { title: 'Computer science training', description: 'Practical technical skills for a digital economy.' },
+      { title: 'Data entry training', description: 'Hands-on training that leads to real work.' },
+      { title: 'Technical skills trainings', description: 'Hands-on community trainings in practical, income-earning skills.' },
+      { title: '23 local jobs', description: 'Our data entry office employs 23 workers from the community.' },
+    ]}
+    image={{ src: `${P}office-2.jpg`, alt: 'Staff at the Empowering Islanders data entry office' }}
+  >
+    <Fragment slot="content">We train young people and adults in skills that open doors to steady, paid work.</Fragment>
+    <Fragment slot="bg"><div class={tint}></div></Fragment>
+  </Content>
+
+  <Gallery
+    columns={4}
+    images={[
+      { src: `${P}office-1.jpg`, alt: 'Working at the data entry office', caption: 'Data entry office' },
+      { src: `${P}skills-training-2.jpg`, alt: 'Technical skills training', caption: 'Technical skills training' },
+      { src: `${P}skills-training-3.jpg`, alt: 'Trainees practicing skills', caption: 'Hands-on practice' },
+      { src: `${P}skills-training-5.jpg`, alt: 'A classroom training session', caption: 'Classroom session' },
+    ]}
+    classes={{ container: '!pt-0' }}
+  >
+    <Fragment slot="bg"><div class={tint}></div></Fragment>
+  </Gallery>
+
+  <!-- Workshops -->
+  <Content
+    id="workshops"
+    tagline="Trainings & workshops"
+    title="Working with government and partners"
+    items={[
+      { title: 'Buvuma local government workshops', description: 'Trainings and workshops with Buvuma District local government.' },
+      { title: 'Key presenter at a United Nations workshop', description: 'At a United Nations workshop on self-sustainability in projects and programs on the islands, Empowering Islanders presented the sustainability and results of our farming projects.' },
+    ]}
+    image={{ src: `${P}un-workshop-group.jpg`, alt: 'Participants at a United Nations workshop on self-sustainability' }}
+  />
+
+  <Gallery
+    columns={4}
+    images={[
+      { src: `${P}gov-workshop-group.jpg`, alt: 'Buvuma local government workshop group', caption: 'Buvuma local government workshop' },
+      { src: `${P}gov-training.jpg`, alt: 'Local government training', caption: 'Local government training' },
+      { src: `${P}un-workshop-1.jpg`, alt: 'Speaker at the United Nations workshop', caption: 'United Nations workshop on self-sustainability' },
+      { src: `${P}un-workshop-3.jpg`, alt: 'Presentation at the United Nations workshop', caption: 'Presenting our farming projects' },
+    ]}
+    classes={{ container: '!pt-0' }}
+  />
+
+  <!-- Family history -->
+  <Content
+    id="family-history"
+    isReversed
+    tagline="Heritage"
+    title="Preserving family histories"
+    items={[
+      { title: 'Oral Genealogy program', description: 'We work as a contractor for FamilySearch International in its Oral Genealogy program.' },
+      { title: 'History, traditions and genealogy', description: "We record what families have passed down by word of mouth, before it's lost." },
+      { title: 'Free for families', description: 'Families take part at no cost, and their history is preserved for future generations.' },
+    ]}
+    image={{ src: `${P}genealogy-minister.jpg`, alt: 'Introducing the oral genealogy project to Minister Ecweru' }}
+  >
+    <Fragment slot="content">
+      Explore the <a class="underline hover:text-primary" href="https://www.familysearch.org/en/search/genealogies/collection/9" target="_blank" rel="noopener">FamilySearch oral genealogy collection</a>.
+      Every family has a story. We introduced the project to Minister Ecweru, and now help make sure children and
+      grandchildren can know where they come from.
+    </Fragment>
+    <Fragment slot="bg"><div class={tint}></div></Fragment>
+  </Content>
+
+  <Gallery
+    columns={2}
+    images={[
+      { src: `${P}genealogy-team-1.jpg`, alt: 'The Empowering Islanders data entry and quality assurance teams', caption: 'Our data entry and quality assurance teams' },
+      { src: `${P}genealogy-team-2.jpg`, alt: 'The oral genealogy data entry and quality assurance staff', caption: 'Oral genealogy staff' },
+    ]}
+  >
+    <Fragment slot="bg"><div class={tint}></div></Fragment>
+  </Gallery>
+
+  <CallToAction actions={[{ variant: 'primary', text: 'Support our work', href: '/contact#form', icon: 'tabler:heart' }]}>
+    <Fragment slot="title">Want to help one of these programs grow?</Fragment>
+    <Fragment slot="subtitle">Get in touch to give, partner with us or visit.</Fragment>
+  </CallToAction>
+</Layout>

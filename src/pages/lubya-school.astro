@@ -1,0 +1,72 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Gallery from '~/components/widgets/Gallery.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Lubya Island School',
+  description:
+    'Empowering Islanders and United Green Living plan an eco-friendly, fully sustainable primary and secondary school on Lubya Island, Buvuma District, Uganda.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Coming project"
+    actions={[{ variant: 'primary', text: 'Help build the school', href: '/contact#form', icon: 'tabler:heart-handshake' }]}
+    image={{ src: '~/assets/images/photos/lubya-students-orange.jpg', alt: 'Students on Lubya Island' }}
+  >
+    <Fragment slot="title">A sustainable school for <span class="text-accent">Lubya Island</span></Fragment>
+    <Fragment slot="subtitle">
+      Empowering Islanders has signed a memorandum of understanding with
+      <a class="underline hover:text-primary" href="https://www.unitedgreenliving.com/" target="_blank" rel="noopener">United Green Living</a>, an organization from France, to build a state-of-the-art primary and secondary school on Lubya Island in Buvuma District.
+    </Fragment>
+  </Hero>
+
+  <Features2
+    title="What the school will be"
+    columns={3}
+    items={[
+      {
+        title: 'Primary and secondary',
+        description: 'A full path of schooling on the island, so children can keep learning close to home.',
+        icon: 'tabler:school',
+      },
+      {
+        title: 'Eco-friendly',
+        description: 'Designed and built with care for the island environment.',
+        icon: 'tabler:leaf',
+      },
+      {
+        title: 'Fully sustainable',
+        description: 'Planned to run sustainably for the long term.',
+        icon: 'tabler:recycle',
+      },
+    ]}
+  />
+
+
+  <Gallery
+    tagline="Lubya Island today"
+    title="The students we want to serve"
+    subtitle="Lubya Primary School's current classrooms are simple iron-sheet buildings on a rocky island. A new, sustainable campus would give these children a better place to learn."
+    columns={3}
+    images={[
+      { src: '~/assets/images/photos/lubya-sign.jpg', alt: 'Lubya Primary School sign', caption: 'Lubya Primary School' },
+      { src: '~/assets/images/photos/lubya-classrooms.jpg', alt: 'Current iron-sheet classrooms', caption: 'Current classrooms' },
+      { src: '~/assets/images/photos/lubya-classroom.jpg', alt: 'Students in a classroom', caption: 'Inside a classroom' },
+      { src: '~/assets/images/photos/lubya-students.jpg', alt: 'A crowd of young students', caption: 'Lubya students' },
+      { src: '~/assets/images/photos/lubya-class.jpg', alt: 'A lesson in progress', caption: 'A lesson in progress' },
+      { src: '~/assets/images/photos/lubya-gathering.jpg', alt: 'Students gathered outdoors', caption: 'School gathering' },
+    ]}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[rgb(245_234_220)]"></div></Fragment>
+  </Gallery>
+
+  <CallToAction actions={[{ variant: 'primary', text: 'Get involved', href: '/contact#form', icon: 'tabler:mail' }]}>
+    <Fragment slot="title">Be part of building it</Fragment>
+    <Fragment slot="subtitle">We welcome donors, partners and volunteers who want to help bring this school to life.</Fragment>
+  </CallToAction>
+</Layout>
